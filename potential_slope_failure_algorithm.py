@@ -33,29 +33,20 @@ __revision__ = '$Format:%H$'
 from qgis.PyQt.QtCore import QCoreApplication, QDate, QTime, Qt, QVariant
 from qgis.core import (QgsProcessing,
                        QgsProcessingAlgorithm,
-                       QgsProcessingParameterString,
-                       QgsProcessingParameterBoolean,
                        QgsProcessingParameterNumber,
-                       QgsProcessingParameterFolderDestination,
                        QgsProcessingParameterRasterDestination,
-                       QgsProcessingParameterFileDestination,
                        QgsProcessingException,
-                    #    QgsProcessingParameterPoint,
                        QgsProcessingParameterRasterLayer)
 from processing.gui.wrappers import WidgetWrapper
-from qgis.PyQt.QtWidgets import QDateEdit, QTimeEdit, QMessageBox
 from qgis.PyQt.QtGui import QIcon
-from osgeo import gdal, osr
-from osgeo.gdalconst import *
+from osgeo import gdal
+from osgeo.gdalconst import GDT_Float32
 import os
 import inspect
 from pathlib import Path
-import webbrowser
 import numpy as np
-
 from . import shadowingfunctions as shadow
 
-# import matplotlib.pyplot as plt
 
 class ProcessingPotentialSlopeFailureAlgorithm(QgsProcessingAlgorithm):
     """
